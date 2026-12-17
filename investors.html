@@ -50,58 +50,63 @@
     <div class="section-head"><div class="kicker">Investor deck</div><h2>Valid Vault Enterprise</h2></div>
     <div class="deck">
       <article class="slide" aria-labelledby="slide-1">
-        <div class="slide-top"><span class="slide-kicker">Valid Vault Enterprise</span><span class="slide-num">01 / 11</span></div>
+        <div class="slide-top"><span class="slide-kicker">Valid Vault Enterprise</span><span class="slide-num">01 / 12</span></div>
         <h3 class="slide-title" id="slide-1">Company logins for every employee, without handing out the passwords</h3>
-        <div class="slide-body"><p class="slide-lead">The passwords stay encrypted on the company's own equipment, with no vendor server and no server to run.</p></div>
+        <div class="slide-body"><p class="slide-lead">The passwords stay encrypted on the company's own share, with no vendor server and no server to run.</p></div>
       </article>
       <article class="slide" aria-labelledby="slide-2">
-        <div class="slide-top"><span class="slide-kicker">The problem</span><span class="slide-num">02 / 11</span></div>
+        <div class="slide-top"><span class="slide-kicker">The problem</span><span class="slide-num">02 / 12</span></div>
         <h3 class="slide-title" id="slide-2">Shared passwords end up in spreadsheets, texts, and someone else's server</h3>
-        <div class="slide-body"><ul><li>Small businesses pass logins around by text, email, and spreadsheet.</li><li>Business password managers keep every customer's vault on the vendor's servers. In 2022, attackers stole encrypted copies of LastPass customer vaults.</li><li>Keeping it in-house today means running and securing your own password server.</li></ul></div>
+        <div class="slide-body"><ul><li>Small businesses pass logins around by text, email, and spreadsheet.</li><li>Cloud password managers keep every customer's vault on the vendor's servers. In 2022, attackers stole encrypted copies of LastPass customer vaults, and in 2026 researchers showed one hacked server could open every vault in a company.</li><li>Keeping it in-house today means running and securing your own password server.</li></ul></div>
       </article>
       <article class="slide" aria-labelledby="slide-3">
-        <div class="slide-top"><span class="slide-kicker">What it does</span><span class="slide-num">03 / 11</span></div>
-        <h3 class="slide-title" id="slide-3">The admin decides who gets which logins. Employees unlock and fill.</h3>
-        <div class="slide-body"><ul><li>The admin adds each employee's device and chooses which shared vaults it can open.</li><li>Employees unlock with a fingerprint or password and fill logins in the browser.</li><li>Removing a device locks the shared vault with a new key that device never receives.</li><li>Companies can choose network-only access, so company passwords work only on the office network.</li></ul></div>
+        <div class="slide-top"><span class="slide-kicker">What it does</span><span class="slide-num">03 / 12</span></div>
+        <h3 class="slide-title" id="slide-3">The employee touches the fingerprint reader, and the login fills</h3>
+        <div class="slide-body"><ul><li>IT creates every company login in the admin tool.</li><li>The department admin enrolls each employee at their computer in about 30 seconds.</li><li>The employee opens a company login page, scans their fingerprint, and is logged in.</li><li>Employees never need to know, type, or share a password.</li></ul></div>
       </article>
       <article class="slide" aria-labelledby="slide-4">
-        <div class="slide-top"><span class="slide-kicker">How it is built</span><span class="slide-num">04 / 11</span></div>
+        <div class="slide-top"><span class="slide-kicker">How it is built</span><span class="slide-num">04 / 12</span></div>
         <h3 class="slide-title" id="slide-4">Nothing central to attack</h3>
-        <div class="slide-body"><ul><li>No password server, no database, and no login page.</li><li>The browser extension never contacts any Valid Vault service.</li><li>Shared vaults are encrypted files on the company's own drive. The keys inside are locked to each device's own key, with no password-derived key for a guess to open.</li><li>It uses the file sharing and device management the company already runs.</li></ul></div>
+        <div class="slide-body"><ul><li>No password server, no database, and no network requests.</li><li>Each vault is an encrypted file on the company's own share, signed by IT. Tampered, forged, or older copies are rejected.</li><li>Each department vault has a separate key, and each computer holds its own fingerprint-protected copy of the keys it is enrolled in.</li></ul></div>
       </article>
       <article class="slide" aria-labelledby="slide-5">
-        <div class="slide-top"><span class="slide-kicker">Key protection</span><span class="slide-num">05 / 11</span></div>
-        <h3 class="slide-title" id="slide-5">Built to outlast guessing</h3>
-        <div class="slide-body"><ul><li>Every vault is encrypted with AES-256-GCM.</li><li>Master passwords need 12 characters and go through 600,000 rounds of key derivation for every guess.</li><li>Fingerprint and Android unlock are bound to the device's security hardware, so stolen data has nothing to guess.</li><li>The encrypted key backup checks a passphrase and three Compound Questions as one secret. A wrong guess never says which part was wrong, so each answer multiplies the guesses.</li></ul></div>
+        <div class="slide-top"><span class="slide-kicker">When someone leaves</span><span class="slide-num">05 / 12</span></div>
+        <h3 class="slide-title" id="slide-5">Disable by default, Revoke when it matters</h3>
+        <div class="slide-body"><ul><li>Disable: IT turns off the Windows account and share access through normal offboarding, and company logins stop on every computer.</li><li>Revoke: for high-risk departures, a lost key file, or a suspected compromise, IT issues a new team key, and the old one opens nothing.</li><li>Remaining employees re-enroll in under a minute each.</li></ul></div>
       </article>
       <article class="slide" aria-labelledby="slide-6">
-        <div class="slide-top"><span class="slide-kicker">Live today</span><span class="slide-num">06 / 11</span></div>
-        <h3 class="slide-title" id="slide-6">Shipping, with public source code</h3>
-        <div class="slide-body"><ul><li>On the Chrome Web Store, one listing for Chrome, Brave, and Edge.</li><li>On Google Play, built from the same code as the extension.</li><li>More than 190 automated tests run on every change.</li><li>User guide, privacy policy, and security contact published.</li></ul></div>
+        <div class="slide-top"><span class="slide-kicker">Key protection</span><span class="slide-num">06 / 12</span></div>
+        <h3 class="slide-title" id="slide-6">Built to outlast guessing</h3>
+        <div class="slide-body"><ul><li>Every vault is encrypted with AES-256-GCM and signed with the organization's ECDSA P-256 key.</li><li>Key files need a 24 character minimum passphrase with 3 internal company identifiers, stretched with PBKDF2-SHA256 at 1,000,000 iterations.</li><li>The fingerprint credential belongs to the extension, so no website can request it.</li><li>Credentials fill only on the exact login pages IT entered, over HTTPS by default.</li></ul></div>
       </article>
       <article class="slide" aria-labelledby="slide-7">
-        <div class="slide-top"><span class="slide-kicker">In development</span><span class="slide-num">07 / 11</span></div>
-        <h3 class="slide-title" id="slide-7">Shared company vaults</h3>
-        <div class="slide-body"><ul><li>Admin settings signed by the company's own key and pushed through Chrome and Android device management.</li><li>Device enrollment by short code, and removal by re-keying the shared vault.</li><li>Recovery and other sensitive actions approved by several executives, not one person.</li><li>Options for network-only access and wiping a device after repeated wrong unlocks.</li></ul></div>
+        <div class="slide-top"><span class="slide-kicker">Live today</span><span class="slide-num">07 / 12</span></div>
+        <h3 class="slide-title" id="slide-7">Shipping, with public source code</h3>
+        <div class="slide-body"><ul><li>The personal version is on the Chrome Web Store, one listing for Chrome, Brave, and Edge, and on Google Play.</li><li>800 installs and 40 to 50 weekly active users.</li><li>Air-gapped sync between devices with a custom QR fountain code, no internet or cloud used.</li><li>User guide, privacy policy, and security contact published.</li></ul></div>
       </article>
       <article class="slide" aria-labelledby="slide-8">
-        <div class="slide-top"><span class="slide-kicker">Who it is for</span><span class="slide-num">08 / 11</span></div>
-        <h3 class="slide-title" id="slide-8">Businesses that answer for where their data sits</h3>
-        <div class="slide-body"><ul class="slide-cols"><li>Clinics and medical offices</li><li>Law and accounting firms</li><li>Banks and credit unions</li><li>Defense suppliers</li><li>Utilities</li><li>Government offices</li></ul></div>
+        <div class="slide-top"><span class="slide-kicker">Enterprise</span><span class="slide-num">08 / 12</span></div>
+        <h3 class="slide-title" id="slide-8">Built and tested end to end</h3>
+        <div class="slide-body"><ul><li>Admin tool and employee extension for Chrome and Edge.</li><li>Enrollment, login page recognition, fingerprint fill, Disable, and Revoke.</li><li>Browser tests run the employee extension with a fingerprint reader against a test share.</li></ul></div>
       </article>
       <article class="slide" aria-labelledby="slide-9">
-        <div class="slide-top"><span class="slide-kicker">Business model</span><span class="slide-num">09 / 11</span></div>
-        <h3 class="slide-title" id="slide-9">Per-user licenses with a setup fee</h3>
-        <div class="slide-body"><ul><li>Starting at $7 per user per month, billed yearly.</li><li>A one-time setup fee covers configuration and first deployment. As an example, $999 for a larger business, with small and mid-size businesses paying less. Fees are estimates and adjust with each business&#39;s size and complexity.</li><li>The personal version of Valid Vault stays free.</li></ul></div>
+        <div class="slide-top"><span class="slide-kicker">Who it is for</span><span class="slide-num">09 / 12</span></div>
+        <h3 class="slide-title" id="slide-9">Organizations that answer for where their data sits</h3>
+        <div class="slide-body"><ul class="slide-cols"><li>Hospitals and clinics</li><li>Large companies</li><li>Law and accounting firms</li><li>Banks and credit unions</li><li>City and state government</li><li>Military and defense suppliers</li></ul></div>
       </article>
       <article class="slide" aria-labelledby="slide-10">
-        <div class="slide-top"><span class="slide-kicker">Team</span><span class="slide-num">10 / 11</span></div>
-        <h3 class="slide-title" id="slide-10">A founder and a contract team</h3>
-        <div class="slide-body"><p>Valid Privacy was founded by Michael Carter, a software engineer working in Rust and JavaScript.</p><p>He designed and built Valid Vault, Valid Network, and Valid Symphony.</p><p>Sales is led by a contract sales lead, and outreach in Africa by a contract outreach lead, with a university partnership being explored.</p></div>
+        <div class="slide-top"><span class="slide-kicker">Business model</span><span class="slide-num">10 / 12</span></div>
+        <h3 class="slide-title" id="slide-10">Per-seat licenses</h3>
+        <div class="slide-body"><ul><li>$7 per seat per month.</li><li>Android app with private browser: $7 per seat add-on.</li><li>The personal version of Valid Vault stays free, as a live demonstration of the technology.</li></ul></div>
       </article>
       <article class="slide" aria-labelledby="slide-11">
-        <div class="slide-top"><span class="slide-kicker">Contact</span><span class="slide-num">11 / 11</span></div>
-        <h3 class="slide-title" id="slide-11">Talk with Valid Privacy</h3>
+        <div class="slide-top"><span class="slide-kicker">Team</span><span class="slide-num">11 / 12</span></div>
+        <h3 class="slide-title" id="slide-11">A founder and a contract team</h3>
+        <div class="slide-body"><p>Valid Privacy was founded by Michael Carter, a software engineer working in Rust and JavaScript.</p><p>He designed and built Valid Vault, Valid Network, and Valid Symphony.</p><p>Sales is led by a contract sales lead, and outreach in Africa by a contract outreach lead, with a university partnership being explored.</p></div>
+      </article>
+      <article class="slide" aria-labelledby="slide-12">
+        <div class="slide-top"><span class="slide-kicker">Contact</span><span class="slide-num">12 / 12</span></div>
+        <h3 class="slide-title" id="slide-12">Talk with Valid Privacy</h3>
         <div class="slide-body"><p class="slide-lead"><a href="mailto:byrook@proton.me">byrook@proton.me</a></p><p>Investment terms and the financial model are shared with investors directly.</p></div>
       </article>
     </div>
@@ -110,14 +115,12 @@
 
 <section class="band" id="documents">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Investor documents</div><h2>Plan, security design, and build plan</h2><p>PDFs current as of November 2026. Investment terms and the financial model are shared with investors directly.</p></div>
+    <div class="section-head"><div class="kicker">Investor documents</div><h2>Overview and threat model</h2><p>PDFs current as of December 2026. Investment terms and the financial model are shared with investors directly.</p></div>
     <div class="grid two">
-      <a class="card doc-card" href="investors/valid-vault-enterprise-plan.pdf"><h3>Enterprise Plan</h3><p>What a business gets, how it works, how it compares, what ships today, the build phases, and pricing.</p><span class="doc-meta">PDF, 6 pages</span></a>
-      <a class="card doc-card" href="investors/valid-vault-security-design.pdf"><h3>Security Design</h3><p>Threat model, key protection, Compound Questions, revocation, recovery, limits, and the tests behind each claim.</p><span class="doc-meta">PDF, 12 pages</span></a>
-      <a class="card doc-card" href="investors/valid-vault-phase1-build-plan.pdf"><h3>Phase 1 Build Plan</h3><p>Nine stages with file formats, cryptography, tasks, exit tests, the pilot, and the schedule.</p><span class="doc-meta">PDF, 17 pages</span></a>
-      <a class="card doc-card" href="investors/valid-vault-intake-form-sample.pdf"><h3>Intake Form (sample)</h3><p>The questions a business answers before deployment, labeled by the phase each choice arrives in.</p><span class="doc-meta">PDF, 14 pages, sample</span></a>
+      <a class="card doc-card" href="investors/valid-vault-enterprise-overview.pdf"><h3>Enterprise Overview</h3><p>What it is, who uses it, deployment, enrollment, Disable and Revoke, security in brief, setup best practices, and pricing.</p><span class="doc-meta">PDF, 3 pages</span></a>
+      <a class="card doc-card" href="investors/valid-vault-enterprise-threat-model.pdf"><h3>Threat Model</h3><p>What it protects, where trust lives, each threat and how the design answers it, and deployment assumptions.</p><span class="doc-meta">PDF, 5 pages</span></a>
     </div>
-    <div class="btn-row doc-actions"><a class="btn" href="investors/valid-vault-investor-packet-2026-11.zip" download>Download all (ZIP)</a></div>
+    <div class="btn-row doc-actions"><a class="btn" href="investors/valid-vault-investor-packet-2026-12.zip" download>Download all (ZIP)</a></div>
   </div>
 </section>
 </main>
